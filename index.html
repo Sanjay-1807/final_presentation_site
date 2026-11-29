@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghost Kitchen Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Master's Research Project: one kitchen, three delivery-only brands, one view. Research, data, dashboard, enterprise architecture, app prototype and simulated results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#summary">Skip to content</a>
+
+<!-- ============================================================ top bar -->
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#home" aria-label="Ghost Kitchen Command Center, back to top">
+      <span class="logo-mark" aria-hidden="true"><i data-lucide="chef-hat"></i></span>
+      <span class="logo-text">Ghost Kitchen <b>Command Center</b></span>
+    </a>
+    <nav class="sections-nav" aria-label="Sections">
+      <button class="nav-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel"><i data-lucide="list"></i><span>Sections</span></button>
+      <div class="menu-panel glass" id="menuPanel" hidden>
+        <ol id="menuList"></ol>
+      </div>
+    </nav>
+    <div class="top-actions">
+      <a class="nav-btn primary" href="https://sanjay-1807.github.io/ghost-kitchen-app/" target="_blank" rel="noopener"><i data-lucide="smartphone"></i><span>Open the app</span></a>
+      <a class="nav-btn ghost hide-sm" href="https://sanjay-1807.github.io/ghost-kitchen-app/dashboard.html" target="_blank" rel="noopener"><i data-lucide="bar-chart-3"></i><span>Live dashboard</span></a>
+    </div>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+</header>
+
+<!-- side rail -->
+<nav class="rail" id="rail" aria-label="Section progress"></nav>
+
+<main id="main">
+
+<!-- ============================================================ 1. HOME -->
+<section id="home" class="hero" data-title="Home">
+  
+  
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Team 06 &middot; Master's Research Project &middot; Scenario 1: The Ghost Kitchen</p>
+      <h1 class="hero-title" aria-label="One kitchen. Three brands. One view.">
+        <span class="w">One</span> <span class="w">kitchen.</span><br>
+        <span class="w">Three</span> <span class="w">brands.</span><br>
+        <span class="w grad">One</span> <span class="w grad">view.</span>
+      </h1>
+      <p class="hero-sub"><b>Ghost Kitchen Command Center</b>: one free web app that joins every order channel, checks every bag and shows the owner what each brand really earns.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#summary"><i data-lucide="arrow-down"></i>Explore the project</a>
+        <a class="btn" href="https://sanjay-1807.github.io/ghost-kitchen-app/" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open the app</a>
+      </div>
+      <ul class="team" aria-label="Team 06 members">
+        <li><span class="av">NR</span><span><b>Nithin Reddy Gurram</b><small>IT Architect</small></span></li>
+        <li><span class="av">SG</span><span><b>Sanjay Gaviriboina</b><small>Data Analyst / Data Scientist</small></span></li>
+        <li><span class="av">HD</span><span><b>Haripriya Dommeti</b><small>Dashboard Developer</small></span></li>
+        <li><span class="av">NK</span><span><b>Nithinkumar Kanugula</b><small>Business Process Analyst (PM)</small></span></li>
+      </ul>
+    </div>
+    <figure class="hero-shot">
+      <div class="hs-bar"><i></i><i></i><i></i><span>sanjay-1807.github.io/ghost-kitchen-app</span></div>
+      <img src="app-home.jpg" alt="Ghost Kitchen Command Center app: owner home screen with staffing alert, packing queue and KPIs" width="1600" height="1000">
+      <div class="hs-foods" aria-hidden="true"><img src="food-margherita-pizza.jpg" alt=""><img src="food-chicken-tikka-bowl.jpg" alt=""><img src="food-cheeseburger.jpg" alt=""></div>
+    </figure>
+    
+  </div>
+  
+</section>
+
+<!-- ============================================================ 2. EXECUTIVE SUMMARY -->
+<section id="summary" class="sec" data-title="Executive summary">
+  <div class="wrap grid-2">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">02</span> Executive summary</p>
+      <h2>The kitchen could not see itself. Now it can.</h2>
+      <div class="stat-stack">
+        <div class="stat glass tilt"><span class="stat-k" data-count="84.8" data-to="90.9" data-dec="1" data-suffix="%">84.8%</span><span class="stat-l">Order accuracy, 2025 → 2026</span></div>
+        <div class="stat glass tilt"><span class="stat-k" data-count="7.92" data-to="8.67" data-dec="2" data-prefix="$">$7.92</span><span class="stat-l">Profit per order after refunds</span></div>
+        <div class="stat glass tilt"><span class="stat-k" data-count="7.2" data-to="3.6" data-dec="1" data-suffix="%">7.2%</span><span class="stat-l">Refund rate, halved</span></div>
+      </div>
+    </header>
+    <div class="prose">
+      <p>A small operator runs three delivery-only food brands, Nonna's Slice House, Bombay Street Bowls and Flame and Bun, out of one shared kitchen. Orders arrive through two delivery apps that report data in different formats and through phone and text orders written in a paper notebook. As a result the owner cannot see which brand, item or shift makes money, and nobody can trace why reviews keep mentioning slow and wrong orders.</p>
+      <p>Our analysis of a 2,500-order synthetic dataset for 2025 showed that the problems are connected and concentrated in the lunch and dinner rush and in one brand: order accuracy was 84.8% overall but only 78.3% at Flame and Bun, peak-hour orders ran 7.6 minutes past their quoted prep time, and refunds on wrong orders cost $3,288 a year.</p>
+      <p>We propose the <b>Ghost Kitchen Command Center</b>, a free web application hosted on GitHub Pages. It gives staff a Unified Order Hub, a Packing Check, a Peak-Hour Staffing Alert, a Profit Tracker and a KPI view; it gives customers a storefront for each brand where they can order and pay directly; and it gives the owner a before-and-after dashboard.</p>
+      <p>We simulated one year of use (Dataset 2, 2026) by changing only the variables the app affects, by amounts taken from published case studies. All six KPIs reach their targets: accuracy rises to 90.9%, the refund rate halves to 3.6%, profit per order after refunds rises from $7.92 to $8.67 and the peak staffing ratio falls from 2.01 to 1.44 orders per staff member. Because these results are simulated, the next step is a 90-day pilot in a real kitchen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3. PROBLEM & STAKEHOLDERS -->
+<section id="problem" class="sec tint" data-title="Problem and stakeholders">
+  <div class="wrap">
+    <header class="sec-head center-ish">
+      <p class="eyebrow"><span class="num">03</span> Problem context and stakeholders</p>
+      <h2>Three brands, four order channels, no shared record</h2>
+      <p class="lede">Many kitchens use only about 30% of their capacity, so they add brands (Forbes Business Council, 2022). More brands mean more data to keep apart.</p>
+    </header>
+
+    <div class="channels">
+      <div class="chan glass tilt"><i data-lucide="file-spreadsheet"></i><b>Delivery App 1</b><span>CSV export only</span></div>
+      <div class="chan glass tilt"><i data-lucide="monitor-smartphone"></i><b>Delivery App 2</b><span>Own dashboard, no export</span></div>
+      <div class="chan glass tilt"><i data-lucide="notebook-pen"></i><b>Phone and text</b><span>Paper notebook</span></div>
+      <div class="chan glass tilt"><i data-lucide="unlink"></i><b>Nothing connects them</b><span>No packing record, fixed staff schedule</span></div>
+    </div>
+
+    <div class="problem-card glass">
+      <p class="mini-label">Problem statement</p>
+      <p>The owner cannot tell which brand, item or shift makes money, or why orders are slow and wrong, because order data is split across two delivery apps and a paper notebook.</p>
+      <div class="scope">
+        <div><b><i data-lucide="check-circle-2"></i>In scope</b><span>One kitchen, three brands: orders, prep time, accuracy, staffing, profit. Plus a customer ordering page.</span></div>
+        <div><b><i data-lucide="x-circle"></i>Out of scope</b><span>Platform APIs, real card payments, other locations.</span></div>
+      </div>
+    </div>
+
+    <div class="stake">
+      <div class="stake-map" id="stakeMap" aria-label="Stakeholder map. Choose a stakeholder to see their pain point.">
+        <svg class="stake-lines" id="stakeLines" aria-hidden="true"></svg>
+        <div class="stake-core"><img src="food-banner-nonna.jpg" alt=""><span>Ghost<br>Kitchen</span></div>
+      </div>
+      <article class="stake-detail glass" id="stakeDetail" aria-live="polite">
+        <p class="mini-label">Stakeholder</p>
+        <h3 id="stakeName">Owner</h3>
+        <p class="kv"><b>Pain point</b><span id="stakePain"></span></p>
+        <p class="kv good"><b>What the solution gives them</b><span id="stakeGets"></span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4. RESEARCH -->
+<section id="research" class="sec" data-title="Research and insights">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">04</span> Research and insights</p>
+      <h2>17 verified sources, three trends, one connected problem</h2>
+      <p class="lede">Only claims we could open and verify. These findings shaped the solution and sized the simulation.</p>
+    </header>
+    <div class="insight-filter seg" id="insightFilter" role="group" aria-label="Filter insights">
+      <button class="on" data-k="all">All</button><button data-k="Trend">Trends</button><button data-k="Benchmark">Benchmarks</button><button data-k="Evidence">Evidence of impact</button><button data-k="Need">Needs</button>
+    </div>
+    <div class="insights" id="insights"></div>
+
+    <div class="analysis glass">
+      <div>
+        <p class="mini-label">What our own data said (Dataset 1, 2025)</p>
+        <h3>The problems are connected, and they peak in the rush</h3>
+        <p>The best-margin brand has the worst accuracy, the costliest channel takes 26.4%, and mistakes and delays spike exactly when the kitchen is busiest.</p>
+      </div>
+      <ul class="chips-col">
+        <li><b>78.3%</b><span>Flame and Bun accuracy</span></li>
+        <li><b>26.4%</b><span>Delivery App 2 commission</span></li>
+        <li><b>7.6 min</b><span>Peak prep delay</span></li>
+        <li><b>1.7 stars</b><span>Rating gap, wrong vs correct</span></li>
+      </ul>
+    </div>
+
+    <details class="sources glass" id="sourcesBox">
+      <summary><i data-lucide="book-open"></i>Open all 17 research sources with findings and relevance</summary>
+      <div class="table-scroll"><table class="tbl" id="sourcesTable"><thead><tr><th>#</th><th>Source</th><th>Key finding</th><th>Why it matters to us</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ 5. DASHBOARD -->
+<section id="dashboard" class="sec tint" data-title="Dashboard and data analysis">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">05</span> Dashboard and data analysis</p>
+      <h2>5,000 orders you can filter: 2025 as it was, 2026 as simulated</h2>
+      <p class="lede">Every chart is calculated live from both datasets. Filter and everything recalculates. <span class="sw-before">Orange</span> = 2025, <span class="sw-after">blue</span> = 2026 (simulated).</p>
+    </header>
+
+    <div class="filters glass" id="filters" role="group" aria-label="Dashboard filters">
+      <div class="fgroup"><span class="flabel">Year</span><div class="seg" id="fYear"><button data-v="both" class="on">Compare both</button><button data-v="0">2025</button><button data-v="1">2026</button></div></div>
+      <div class="fgroup"><label class="flabel" for="fBrand">Brand</label><select id="fBrand"><option value="-1">All brands</option></select></div>
+      <div class="fgroup"><label class="flabel" for="fPlat">Platform</label><select id="fPlat"><option value="-1">All platforms</option></select></div>
+      <div class="fgroup"><span class="flabel">Time</span><div class="seg" id="fPeak"><button data-v="-1" class="on">All hours</button><button data-v="1">Peak</button><button data-v="0">Off-peak</button></div></div>
+      <button class="btn small" id="fReset"><i data-lucide="rotate-ccw"></i>Reset</button>
+      <p class="fcount" id="fCount" aria-live="polite"></p>
+    </div>
+
+    <div class="kpi-row" id="kpiRow"></div>
+
+    <div class="dash-grid">
+      <figure class="panel glass span-2">
+        <figcaption><div><h3>Month by month</h3><p>Pick a KPI. The dashed line marks Jan 1, 2026, when the app goes live.</p></div>
+          <select id="lineKpi" aria-label="KPI for the monthly chart"></select></figcaption>
+        <div class="chart tall"><canvas id="cLine"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span id="iLine">2026 months sit above the 2025 average for accuracy, but still swing between about 85% and 95%. One month is not a trend, so the owner should judge on three-month averages.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Orders by hour</h3><p>Area chart of order volume through the day.</p></div></figcaption>
+        <div class="chart"><canvas id="cArea"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span>Two rush windows, 11–13 h and 18–20 h, carry about 68% of orders. Volume is the same in both years: the app does not change demand, it changes how the kitchen copes with it.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Channel mix</h3><p id="donutNote">Share of orders by platform.</p></div></figcaption>
+        <div class="chart donut-wrap"><canvas id="cDonut"></canvas><div class="donut-center" id="donutCenter"></div></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span>Phone and text are about 20% of orders but keep the most profit per order because they pay no commission. Growing direct orders through the brand storefronts is the cheapest way to raise profit.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Profit per order after refunds, by brand</h3><p>Click a bar to drill into that brand's menu items.</p></div>
+          <button class="btn small" id="drillBack" hidden><i data-lucide="arrow-left"></i>All brands</button></figcaption>
+        <div class="chart"><canvas id="cBrand"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span id="iBrand">Refunds pull profit down most where accuracy is weakest. Click Flame and Bun to see which burgers and sides carry its margin.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Order accuracy: peak vs off-peak</h3><p>Comparison by time of day and brand.</p></div></figcaption>
+        <div class="chart"><canvas id="cCompare"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span>The rush is where mistakes happen. In 2026 peak accuracy rises from 83.7% to 90.1% but stays below off-peak, so the staffing alert is still needed.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Prep-time variance distribution</h3><p>Minutes past (or before) the quoted prep time.</p></div></figcaption>
+        <div class="chart"><canvas id="cHist"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span>The long tail of very late orders shrinks in 2026 because the Order Hub puts all four channels in one queue. Early orders are unchanged.</span></p>
+      </figure>
+
+      <figure class="panel glass">
+        <figcaption><div><h3>Rating by order accuracy</h3><p>Average customer rating for correct vs wrong orders.</p></div></figcaption>
+        <div class="chart"><canvas id="cRating"></canvas></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span>A wrong order costs about 1.6 stars in both years. That gap is why packing accuracy is the biggest single lever on ratings and refunds.</span></p>
+      </figure>
+
+      <figure class="panel glass span-2">
+        <figcaption><div><h3>Heatmap: day of week × hour</h3><p>Choose what the color shows. Hover a cell for the value.</p></div>
+          <div class="seg small" id="heatMetric"><button data-v="count" class="on">Orders</button><button data-v="ratio">Staffing ratio</button><button data-v="acc">Accuracy</button></div></figcaption>
+        <div class="heat-scroll"><div class="heat" id="heat" role="img" aria-label="Heatmap by day of week and hour"></div></div>
+        <div class="heat-legend" id="heatLegend"></div>
+        <p class="insight"><i data-lucide="lightbulb"></i><span id="iHeat">Friday and Saturday dinners are the busiest cells, and they are where the staffing ratio climbs above 2 orders per person in 2025.</span></p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6. DATA FLOW -->
+<section id="dataflow" class="sec" data-title="Data flow">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">06</span> Data flow explanation</p>
+      <h2>From four messy channels to six KPIs</h2>
+      <p class="lede">Every order becomes the same ten fields, is stored once and feeds every screen. Choose a step.</p>
+    </header>
+    <div class="flow glass">
+      <svg class="flow-svg" id="flowSvg" viewBox="0 0 1100 360" role="img" aria-label="Data flow: four sources feed standardization, the order store, three modules, the KPI engine and the dashboard"></svg>
+      <div class="flow-note" id="flowNote"><b>Unified Order Hub</b><span>Choose a step in the diagram.</span></div>
+    </div>
+
+    <h3 class="sub">How the synthetic data was made</h3>
+    <p class="lede small">Both datasets are synthetic; every rule is tied to a published benchmark.</p>
+    <div class="gen">
+      <article class="gen-card glass tilt">
+        <p class="mini-label before-c">Dataset 1 · before · 2025</p>
+        <h4>2,500 orders, 23 columns, 12 sourced rules</h4>
+        <ul class="clean dots"><li>68% of orders at lunch and dinner</li><li>15–30% commission; 0% phone/text</li><li>Accuracy near 85%, worse under strain</li><li>Food cost 28–35%; Fri/Sat +35–40%</li><li>1–5 staff on a fixed schedule</li></ul>
+        <details><summary>Show the 12 generation rules</summary><div class="table-scroll"><table class="tbl" id="rulesD1"><thead><tr><th>#</th><th>Rule</th><th>Benchmark</th><th>Source</th></tr></thead><tbody></tbody></table></div></details>
+      </article>
+      <div class="gen-arrow" aria-hidden="true"><i data-lucide="shuffle"></i><span>resample<br>to 2026</span></div>
+      <article class="gen-card glass tilt">
+        <p class="mini-label after-c">Dataset 2 · after · 2026 (simulated)</p>
+        <h4>Same demand, six improvement rules</h4>
+        <ul class="clean dots"><li>Orders resampled from 2025 onto 2026 days</li><li>Wrong orders −40%, refunds −50%</li><li>Prep delay and queue −20%</li><li>3 staff-hours moved into the rush</li><li>Rating +0.20 (low end of research)</li></ul>
+        <details><summary>Show the 6 improvement rules</summary><div class="table-scroll"><table class="tbl" id="rulesD2"><thead><tr><th>App feature</th><th>Variable</th><th>Change</th><th>Source</th></tr></thead><tbody></tbody></table></div></details>
+      </article>
+    </div>
+    <p class="assume"><i data-lucide="link-2"></i><span><b>Why it supports the solution:</b> the 23 variables are exactly what the app records, so the same KPI formulas work on both datasets.</span></p>
+    <p class="assume"><i data-lucide="info"></i>Dataset 2 is a simulation from other companies' results; we used the low end of every range.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 7. PROPOSED SOLUTION -->
+<section id="solution" class="sec tint" data-title="Proposed solution">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">07</span> Proposed solution</p>
+      <h2>Ghost Kitchen Command Center</h2>
+      <p class="lede">A free web app on GitHub Pages: nothing to install, works on tablet, phone or laptop. Owner, shift lead and customer each see their own screens.</p>
+    </header>
+    <div class="modules">
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="inbox"></i></span><h3>Unified Order Hub</h3><p>All four channels in one table with the same ten fields.</p><span class="tag">Fixes: split data</span></article>
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="package-check"></i></span><h3>Packing Check</h3><p>Every line marked Correct or Wrong before the bag leaves; mistakes logged with a reason.</p><span class="tag">Fixes: wrong orders</span></article>
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="siren"></i></span><h3>Peak-Hour Staffing Alert</h3><p>Turns red above 2 orders per person and says how many people to call in.</p><span class="tag">Fixes: the rush</span></article>
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="wallet"></i></span><h3>Profit Tracker</h3><p>True profit by brand, platform and item.</p><span class="tag">Fixes: blind decisions</span></article>
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="line-chart"></i></span><h3>KPI view</h3><p>Six KPIs against targets, plus the before vs after dashboard.</p><span class="tag">Fixes: no proof</span></article>
+      <article class="mod glass tilt"><span class="mod-ic"><i data-lucide="store"></i></span><h3>Brand storefronts</h3><p>Each brand orders direct with live tracking: 3% fee instead of 15–30% commission.</p><span class="tag">Fixes: commission cost</span></article>
+    </div>
+    <div class="goals glass">
+      <p class="mini-label">Five goals</p>
+      <ol>
+        <li>Raise order accuracy to at least 90%</li>
+        <li>Halve refunds</li>
+        <li>Keep the peak ratio at 2 orders per staff member or less</li>
+        <li>Show true profit by brand, platform and item</li>
+        <li>Move some orders to the cheaper direct channel</li>
+      </ol>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 8. ENTERPRISE ARCHITECTURE -->
+<section id="architecture" class="sec" data-title="Enterprise architecture">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">08</span> Enterprise architecture · TOGAF</p>
+      <h2>Unified inside for decisions, separate brand storefronts for customers</h2>
+    </header>
+    <div class="ea-steps">
+      <article class="glass ea-col">
+        <p class="mini-label">Preliminary · A. Architecture vision</p><h3>Company goals</h3>
+        <ol class="clean">
+          <li><b>Know true profit</b> by brand, item and platform.</li>
+          <li><b>Consistent order quality</b> across all brands.</li>
+          <li><b>Grow efficiently</b> and prove it to investors.</li>
+        </ol>
+      </article>
+      <article class="glass ea-col">
+        <p class="mini-label">Strategies</p><h3>Two options, one selected</h3>
+        <ol class="clean">
+          <li class="sel"><b>Build one operations platform with brand storefronts.</b> <span class="pill">Selected</span></li>
+          <li><b>Grow commission-free direct orders.</b></li>
+        </ol>
+      </article>
+      <article class="glass ea-col">
+        <p class="mini-label">Plan · E. Opportunities and solutions</p><h3>What changes</h3>
+        <ol class="clean">
+          <li>Notebook + two reports → one order table</li>
+          <li>Packing check and staffing alert for shift leads</li>
+          <li>Profit tracker and KPI dashboard for the owner</li>
+          <li>Own storefront for each brand</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 9. EA DIAGRAM -->
+<section id="ea-diagram" class="sec tint" data-title="EA diagram">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">09</span> Enterprise architecture diagram</p>
+      <h2>Target architecture, layer by layer</h2>
+      <p class="lede">Choose any component to see what it does. Lines show how each business capability uses data and an application. <span class="legend-inline"><i class="sq new"></i>New component <i class="sq old"></i>Existing</span></p>
+    </header>
+    <div class="seg" id="eaView" role="tablist" aria-label="Diagram view"><button class="on" data-v="live">Interactive</button><button data-v="img">Original slide</button></div>
+    <div class="ea-wrap" id="eaLive">
+      <div class="ea-scroll"><div class="ea" id="ea"></div></div>
+      <aside class="ea-panel glass" id="eaPanel" aria-live="polite"><p class="mini-label" id="eaLayer">Information systems · Application</p><h3 id="eaTitle">Unified Order Hub</h3><p id="eaDesc">One table for all four channels, with CSV import, quick entry forms and error checks.</p></aside>
+    </div>
+    <figure class="ea-img glass" id="eaImg" hidden><img src="ea-target.jpg" alt="Original target architecture slide: business, IS and technology architecture" loading="lazy"><figcaption>Original target architecture slide from our Enterprise Architecture deck.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ 10. KPIs -->
+<section id="kpis" class="sec" data-title="KPIs">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">10</span> KPIs</p>
+      <h2>Six KPIs, six targets, all met in the simulation</h2>
+      <p class="lede">Each KPI maps to a cause found in the analysis: accuracy and refunds to packing, prep-time variance and the peak ratio to the rush, profit after refunds to channel mix and refunds, and the rating to the customer experience.</p>
+    </header>
+    <div class="kpi-cards" id="kpiCards"></div>
+    <p class="assume"><i data-lucide="ruler"></i>How we would measure in a pilot: every KPI comes from records the app already creates, recalculated monthly and checked against the delivery apps' payout reports and review pages. Success = all six at target for three months in a row.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 11. ROADMAP -->
+<section id="roadmap" class="sec tint" data-title="Project roadmap">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">11</span> Project roadmap</p>
+      <h2>15 weeks, three phases, five milestones</h2>
+    </header>
+    <div class="road" id="road">
+      <div class="road-line"><span id="roadFill"></span></div>
+      <div class="phase"><p class="ph-k">Weeks 2–6</p><h3>Planning and foundation</h3>
+        <div class="ms glass"><b>Problem scope and research</b><span>Problem Statement, Research Summary (17 sources), Trends/Needs/Risks</span><em>Week 6</em></div>
+        <div class="ms glass"><b>Current-state analysis</b><span>Synthetic Dataset 1, Dashboard 1, Project Charter, KPI definitions</span><em>Week 6</em></div>
+      </div>
+      <div class="phase"><p class="ph-k">Weeks 7–13</p><h3>Development and iteration</h3>
+        <div class="ms glass"><b>Solution design</b><span>Enterprise Architecture, app prototype with customer storefronts</span><em>Week 10</em></div>
+        <div class="ms glass"><b>Future-state simulation</b><span>Synthetic Dataset 2, Dashboard 2 (before vs after)</span><em>Week 13</em></div>
+      </div>
+      <div class="phase"><p class="ph-k">Weeks 14–15</p><h3>Finalization and delivery</h3>
+        <div class="ms glass"><b>Final delivery</b><span>Published app and dashboard, final report, presentation website, individual assessment</span><em>Week 15</em></div>
+        <div class="ms glass next"><b>After the course</b><span>90-day pilot in one partner kitchen, cloud database, platform APIs, real payment provider</span><em>Next</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 12. CHARTER -->
+<section id="charter" class="sec" data-title="Project charter">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">12</span> Project charter</p>
+      <h2>Ghost Kitchen Performance Visibility Initiative</h2>
+      <p class="lede">A data-driven internal operations tool that gives the owner of a shared, three-brand delivery-only kitchen a single view of brand profitability, order accuracy, prep-time performance and staffing-to-demand alignment.</p>
+    </header>
+    <div class="charter">
+      <div class="ch-tabs seg" id="chTabs" role="tablist" aria-label="Charter sections">
+        <button class="on" data-t="obj">B. Objective</button><button data-t="scope">D. Scope</button><button data-t="assume">C. Assumptions</button><button data-t="impact">F. Impact</button><button data-t="roles">G. Roles</button><button data-t="res">H. Resources</button><button data-t="risk">I. Risks</button><button data-t="succ">J. Success</button>
+      </div>
+      <div class="ch-body glass">
+        <div class="ch-pane" data-t="obj"><p>Give the owner the internal visibility needed to make staffing, menu and investment decisions with evidence instead of guesswork, targeting three growth priorities: proving efficiency to investors, reducing wasted labor cost and improving delivery-platform ratings.</p><p><b>Deliverables:</b> Enterprise Architecture design, internal operations app prototype, before-and-after dashboards, Project Charter, final research-backed report and presentation.</p><p><b>Benefits:</b> lower labor cost from better staffing alignment, fewer inaccurate orders and a defensible efficiency story for investors and partners.</p></div>
+        <div class="ch-pane" data-t="scope" hidden><div class="two"><div><h4>In scope</h4><p>Back-of-house operations across all three brands; order intake from both delivery platforms and the phone/text notebook; prep-time tracking; order accuracy; per-brand and per-item sales and cost; staffing versus hourly volume. A customer ordering page was added after class feedback.</p></div><div><h4>Out of scope</h4><p>Additional kitchen locations, real delivery-platform API integrations, real payment processing and production-grade deployment, which need paid tools or vendor access outside the $0 mandate.</p></div></div></div>
+        <div class="ch-pane" data-t="assume" hidden><ul class="clean dots"><li>Research-grounded generation rules reasonably approximate a real kitchen's patterns.</li><li>The owner remains available to validate findings.</li><li>Commission structures and menu prices stay materially unchanged.</li><li>No new locations, headcount or major equipment changes during the semester.</li><li>Free-tier tools are enough to demonstrate the prototype's value.</li></ul></div>
+        <div class="ch-pane" data-t="impact" hidden><div class="table-scroll"><table class="tbl"><thead><tr><th>Potential impact</th><th>Systems / units impacted</th></tr></thead><tbody><tr><td>Staff schedules adjusted to match peak-hour volume</td><td>Kitchen staffing and shift scheduling</td></tr><tr><td>Menu pricing or item mix revisited from per-item profit</td><td>Menu management, all three brands</td></tr><tr><td>Commission costs prompt renegotiation or less reliance on a platform</td><td>Finance and owner decisions</td></tr><tr><td>Paper notebook for phone/text orders replaced</td><td>Order intake at the kitchen entrance</td></tr></tbody></table></div></div>
+        <div class="ch-pane" data-t="roles" hidden><div class="roles"><div><b>Sponsor</b><span>Course instructor (Dr. Tatiana Cardona)</span></div><div><b>Project manager</b><span>Nithinkumar Kanugula, Business Process Analyst</span></div><div><b>Team</b><span>Sanjay Gaviriboina (Data Analyst / Data Scientist), Nithin Reddy Gurram (IT Architect), Haripriya Dommeti (Dashboard Developer)</span></div><div><b>Customer</b><span>Ghost kitchen owner (case study client)</span></div></div></div>
+        <div class="ch-pane" data-t="res" hidden><div class="roles"><div><b>Budget</b><span class="big">$0</span><span>Prototype phase; tools for full implementation are proposed, not purchased.</span></div><div><b>Team</b><span>4 students, part-time alongside coursework</span></div><div><b>Tools</b><span>Free-tier or open source only: Python and Colab, GitHub Pages, Chart.js</span></div><div><b>Data</b><span>Synthetic Datasets 1 and 2, grounded in verified research</span></div></div></div>
+        <div class="ch-pane" data-t="risk" hidden><div class="table-scroll"><table class="tbl"><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody><tr><td>Synthetic data may not reflect real kitchen behavior</td><td>Ground every rule in a verified, cited benchmark</td></tr><tr><td>Free tools may limit the prototype</td><td>Scope to the core KPIs; defer advanced features</td></tr><tr><td>Uneven team availability</td><td>Clear roles per teammate, dated milestones, RACI tracking</td></tr><tr><td>No real data from the owner</td><td>Use the Dataset 1 vs Dataset 2 comparison to show impact</td></tr></tbody></table></div></div>
+        <div class="ch-pane" data-t="succ" hidden><ul class="clean dots"><li>Raise order accuracy into the 85% to 98% benchmark range.</li><li>Reduce peak-hour prep-time variance against the 2025 baseline.</li><li>Bring the peak staffing ratio closer to the off-peak level.</li><li>Increase average profit per order, especially on third-party channels.</li></ul><p class="met"><i data-lucide="badge-check"></i>All four are met in the 2026 simulation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 13. RACI -->
+<section id="raci" class="sec tint" data-title="Responsibility matrix">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">13</span> Responsibility matrix (RACI)</p>
+      <h2>Who did what, deliverable by deliverable</h2>
+      <p class="lede">R = Responsible (does the work), A = Accountable (owns and signs off), C = Consulted, I = Informed. Choose a team member to highlight their work.</p>
+    </header>
+    <div class="seg" id="raciWho" role="group" aria-label="Highlight a team member"><button class="on" data-i="-1">Everyone</button></div>
+    <div class="raci-sum" id="raciSum"></div>
+    <div class="table-scroll raci-box glass"><table class="tbl raci" id="raciTable"></table></div>
+  </div>
+</section>
+
+<!-- ============================================================ 14. SOLUTION APPLICATION -->
+<section id="application" class="sec" data-title="Solution application">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">14</span> Solution application</p>
+      <h2>The working prototype, one order at a time</h2>
+      <p class="lede">Follow one order through the app, or open the live prototype. It runs on GitHub Pages with sample data from Dataset 1; nothing you do there leaves your browser.</p>
+      <div class="cta-row"><a class="btn primary" href="https://sanjay-1807.github.io/ghost-kitchen-app/" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open the live app</a><button class="btn" id="embedBtn"><i data-lucide="monitor-play"></i>Try it inside this page</button></div>
+    </header>
+    <div class="flowapp">
+      <ol class="steps" id="appSteps">
+        <li class="on" data-img="app-shop.jpg" data-cap="Customer storefronts: each brand keeps its own identity."><b>1 · Customer orders</b><span>Picks a brand, adds dishes, pays with the demo payment.</span></li>
+        <li data-img="app-menu.jpg" data-cap="A brand menu with the team's food photos."><b>2 · Brand menu</b><span>Real photos and prices from Dataset 1.</span></li>
+        <li data-img="app-login.jpg" data-cap="Staff sign in by role: owner or shift lead (PIN)."><b>3 · Staff sign in</b><span>Owner and shift lead see different screens.</span></li>
+        <li data-img="app-orders.jpg" data-cap="Unified Order Hub: four channels, one table."><b>4 · Order Hub</b><span>The web order lands next to app and phone orders.</span></li>
+        <li data-img="app-packing.jpg" data-cap="Packing Check: each line Correct or Wrong, with a reason."><b>5 · Packing Check</b><span>Every line checked before the bag leaves.</span></li>
+        <li data-img="app-staffing.jpg" data-cap="Peak-Hour Staffing Alert turns red above 2 orders per person."><b>6 · Staffing Alert</b><span>Calls in help when the rush builds.</span></li>
+        <li data-img="app-profit.jpg" data-cap="Profit Tracker: profit after commission, food cost and refunds."><b>7 · Profit Tracker</b><span>True profit by brand, platform and item.</span></li>
+        <li data-img="app-kpis.jpg" data-cap="KPI view: six KPIs by month against their targets."><b>8 · KPI view</b><span>Six KPIs against targets, linked to the dashboard.</span></li>
+      </ol>
+      <figure class="device glass">
+        <div class="device-bar"><i></i><i></i><i></i><span>sanjay-1807.github.io/ghost-kitchen-app</span></div>
+        <img id="appShot" src="app-shop.jpg" alt="Customer storefronts: each brand keeps its own identity." width="1600" height="1000">
+        <div class="embed" id="embedBox" hidden></div>
+        <figcaption id="appCap">Customer storefronts: each brand keeps its own identity.</figcaption>
+      </figure>
+    </div>
+    <div class="menu-strip" aria-label="Dishes from the three brands">
+      <figure><img src="food-margherita-pizza.jpg" alt="" loading="lazy"><figcaption>Margherita Pizza<small>Nonna's Slice House</small></figcaption></figure>
+      <figure><img src="food-garlic-knots.jpg" alt="" loading="lazy"><figcaption>Garlic Knots<small>Nonna's Slice House</small></figcaption></figure>
+      <figure><img src="food-tiramisu.jpg" alt="" loading="lazy"><figcaption>Tiramisu<small>Nonna's Slice House</small></figcaption></figure>
+      <figure><img src="food-chicken-tikka-bowl.jpg" alt="" loading="lazy"><figcaption>Chicken Tikka Bowl<small>Bombay Street Bowls</small></figcaption></figure>
+      <figure><img src="food-vegetable-biryani.jpg" alt="" loading="lazy"><figcaption>Vegetable Biryani<small>Bombay Street Bowls</small></figcaption></figure>
+      <figure><img src="food-gulab-jamun.jpg" alt="" loading="lazy"><figcaption>Gulab Jamun<small>Bombay Street Bowls</small></figcaption></figure>
+      <figure><img src="food-cheeseburger.jpg" alt="" loading="lazy"><figcaption>Classic Cheeseburger<small>Flame and Bun</small></figcaption></figure>
+      <figure><img src="food-loaded-fries.jpg" alt="" loading="lazy"><figcaption>Loaded Fries<small>Flame and Bun</small></figcaption></figure>
+      <figure><img src="food-milkshake.jpg" alt="" loading="lazy"><figcaption>Milkshake<small>Flame and Bun</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 15. BENEFITS -->
+<section id="benefits" class="sec tint" data-title="Benefits">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">15</span> Benefits of the solution</p>
+      <h2>What one year with the app would change</h2>
+      <p class="lede">Simulated with Dataset 2 on the same 2,500 orders, with no price changes.</p>
+    </header>
+    <div class="benefits">
+      <article class="ben glass tilt"><i data-lucide="check-check"></i><b class="ben-k" data-count="152" data-dec="0">152</b><span>fewer wrong orders a year (379 → 227)</span><small>Packing Check · kitchen staff, customers</small></article>
+      <article class="ben glass tilt"><i data-lucide="undo-2"></i><b class="ben-k" data-count="91" data-dec="0">91</b><span>fewer refunds a year (181 → 90)</span><small>Packing Check · owner</small></article>
+      <article class="ben glass tilt"><i data-lucide="banknote"></i><b class="ben-k" data-count="1861" data-dec="0" data-prefix="$">$1,861</b><span>more profit kept a year ($19,807 → $21,668)</span><small>Fewer refunds · owner, investors</small></article>
+      <article class="ben glass tilt"><i data-lucide="users-round"></i><b class="ben-k" data-count="28" data-dec="0" data-suffix="%">28%</b><span>lower peak load: 2.01 → 1.44 orders per staff member</span><small>Staffing Alert + Order Hub · shift leads</small></article>
+      <article class="ben glass tilt"><i data-lucide="timer"></i><b class="ben-k" data-count="1.1" data-dec="1" data-suffix=" min">1.1 min</b><span>less prep delay per order (5.67 → 4.57 min)</span><small>Order Hub · customers</small></article>
+      <article class="ben glass tilt"><i data-lucide="star"></i><b class="ben-k" data-count="0.2" data-dec="2" data-prefix="+">+0.20</b><span>stars average rating (4.02 → 4.22)</span><small>Packing Check · platforms, customers</small></article>
+      <article class="ben glass tilt"><i data-lucide="flame"></i><b class="ben-k" data-count="9" data-dec="0" data-prefix="+" data-suffix=" pts">+9 pts</b><span>accuracy at Flame and Bun, the weakest brand (78.3% → 87.3%)</span><small>Packing Check · Flame and Bun</small></article>
+      <article class="ben glass tilt"><i data-lucide="store"></i><b class="ben-k" data-count="3" data-dec="0" data-suffix="%">3%</b><span>fee on direct web orders instead of 15% to 30% commission</span><small>Brand storefronts · owner</small></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 16. ORIGINAL VS SIMULATION -->
+<section id="compare" class="sec" data-title="Original vs simulation">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">16</span> Original data vs improved simulation</p>
+      <h2>Switch the year and watch the kitchen change</h2>
+      <p class="lede">Every number is recalculated from the two datasets. The switch animates between the 2025 original and the 2026 simulation.</p>
+    </header>
+    <div class="switch-row">
+      <div class="yswitch" id="ySwitch" role="radiogroup" aria-label="Year">
+        <button role="radio" aria-checked="true" data-y="0" class="on">2025 · Original</button>
+        <button role="radio" aria-checked="false" data-y="1">2026 · Simulated</button>
+        <span class="knob" aria-hidden="true"></span>
+      </div>
+      <button class="btn small" id="autoplay"><i data-lucide="play"></i>Auto-play</button>
+    </div>
+    <div class="cmp" id="cmp"></div>
+    <div class="cmp-charts">
+      <figure class="panel glass"><figcaption><div><h3>Accuracy by brand</h3><p>Bars morph between years.</p></div></figcaption><div class="chart"><canvas id="cMorphBrand"></canvas></div></figure>
+      <figure class="panel glass"><figcaption><div><h3>Profit per order after refunds by platform</h3><p>Same orders, fewer refunds.</p></div></figcaption><div class="chart"><canvas id="cMorphPlat"></canvas></div></figure>
+    </div>
+    <div class="table-scroll glass pad"><table class="tbl num" id="cmpTable"><thead><tr><th>KPI</th><th>Target</th><th>2025 original</th><th>2026 simulated</th><th>Change</th><th>% change</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============================================================ 17. ETHICS -->
+<section id="ethics" class="sec tint" data-title="Ethical and social">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">17</span> Ethical and social considerations</p>
+      <h2>Built to help people, not to watch them</h2>
+    </header>
+    <div class="ethics">
+      <article class="eth glass tilt"><i data-lucide="lock"></i><h3>Privacy and security</h3><p>Only what an order needs; no card data; each role sees only its screens.</p></article>
+      <article class="eth glass tilt"><i data-lucide="scale"></i><h3>Fairness to staff</h3><p>Mistakes logged by reason, not by person. Hours moved, never cut (58 a day).</p></article>
+      <article class="eth glass tilt"><i data-lucide="shield-check"></i><h3>Bias and honesty</h3><p>Low end of every published range; every 2026 number labelled simulated.</p></article>
+      <article class="eth glass tilt"><i data-lucide="accessibility"></i><h3>Inclusion</h3><p>Plain words, big buttons, works on a basic phone.</p></article>
+      <article class="eth glass tilt"><i data-lucide="leaf"></i><h3>Sustainability</h3><p>Fewer remade meals, less food and packaging waste.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 18. OUTCOMES -->
+<section id="outcomes" class="sec" data-title="Outcomes and next steps">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">18</span> Outcomes, impact and next steps</p>
+      <h2>What we delivered, and what comes next</h2>
+    </header>
+    <div class="outc">
+      <article class="glass oc"><p class="mini-label">Outcomes</p>
+        <ul class="clean dots">
+          <li>A working app with a staff side, three brand storefronts and the before vs after dashboard, all at one link.</li>
+          <li>Two linked synthetic datasets (2025 and 2026) built from 12 sourced rules and 6 improvement rules.</li>
+          <li>All six KPIs reach target in the simulation: accuracy 90.9%, refunds 3.6%, profit $8.67 per order, peak ratio 1.44.</li>
+        </ul></article>
+      <article class="glass oc"><p class="mini-label">Impact</p>
+        <ul class="clean dots">
+          <li>152 fewer wrong orders and 91 fewer refunds a year.</li>
+          <li>About $1,860 more profit kept on the same 2,500 orders, with no price changes.</li>
+          <li>Evidence to decide which brand to grow, which items to drop and whether a fourth brand or second kitchen would pay off.</li>
+        </ul></article>
+      <article class="glass oc"><p class="mini-label">Next steps</p>
+        <ol class="clean steps-n">
+          <li><b>90-day pilot</b> in one partner kitchen, comparing real KPIs with the simulation.</li>
+          <li><b>Cloud database</b> and secure logins in place of browser storage.</li>
+          <li><b>Platform reports</b> through official APIs (DoorDash Reporting API) or an aggregator such as Otter.</li>
+          <li><b>Real payment provider</b> for the storefronts, plus staff training and a shift-lead feedback survey.</li>
+        </ol></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 18. LESSONS -->
+<section id="lessons" class="sec" data-title="Lessons learned">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">19</span> Lessons learned and team reflection</p>
+      <h2>What changed along the way, and why</h2>
+    </header>
+    <div class="lessons">
+      <div class="timeline-l">
+        <div class="lt glass"><span class="lt-k">Decision</span><p>Moved from the planned no-code stack (Sheets, Looker Studio, Glide) to our own web app so the Packing Check and KPI formulas work exactly as designed.</p></div>
+        <div class="lt glass"><span class="lt-k">Class feedback</span><p>Added the customer interface, even though our first problem statement left customers out, then updated the solution statement, architecture and screens to match.</p></div>
+        <div class="lt glass"><span class="lt-k">Professor review</span><p>Rebuilt Dataset 2 as a separate year (2026) with natural variation instead of a copy of 2025 with fixed multipliers; replaced checkboxes with Correct and Wrong buttons and emoji with real food photos.</p></div>
+        <div class="lt glass"><span class="lt-k">Source check</span><p>Removed a source we could not re-verify. Every number must trace back to a page someone can open.</p></div>
+      </div>
+      <div class="reflect glass">
+        <p class="mini-label">Team reflection</p>
+        <p>One owner per area (data, architecture, dashboard, project management), a RACI matrix and weekly check-ins.</p>
+        <p><b>Takeaways:</b> one scope change ripples through every document; a simulation is only as believable as its assumptions; check every number against its source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 19. APPENDIX -->
+<section id="appendix" class="sec tint" data-title="Appendix">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="num">20</span> Appendix and extra resources</p>
+      <h2>Links, data, diagrams and references</h2>
+    </header>
+    <div class="res">
+      <a class="res-card glass tilt" href="https://sanjay-1807.github.io/ghost-kitchen-app/" target="_blank" rel="noopener"><i data-lucide="smartphone"></i><b>Live app prototype</b><span>sanjay-1807.github.io/ghost-kitchen-app</span></a>
+      <a class="res-card glass tilt" href="https://sanjay-1807.github.io/ghost-kitchen-app/dashboard.html" target="_blank" rel="noopener"><i data-lucide="bar-chart-3"></i><b>Live before vs after dashboard</b><span>sanjay-1807.github.io/ghost-kitchen-app/dashboard.html</span></a>
+      <a class="res-card glass tilt" href="https://github.com/Sanjay-1807/ghost-kitchen-app" target="_blank" rel="noopener"><i data-lucide="github"></i><b>App source code</b><span>github.com/Sanjay-1807/ghost-kitchen-app</span></a>
+      <a class="res-card glass tilt" href="Ghost_Kitchen_Synthetic_Dataset_1.xlsx" download><i data-lucide="download"></i><b>Dataset 1 (2025)</b><span>2,500 orders × 23 columns, .xlsx</span></a>
+      <a class="res-card glass tilt" href="Ghost_Kitchen_Synthetic_Dataset_2.xlsx" download><i data-lucide="download"></i><b>Dataset 2 (2026, simulated)</b><span>2,500 orders × 23 columns, .xlsx</span></a>
+    </div>
+    <div class="appx">
+      <figure class="glass pad"><img src="erd.jpg" alt="ERD: ORDERS fact table with BRAND, MENU_ITEM and PLATFORM dimensions" loading="lazy" width="917" height="852"><figcaption>ERD: a star schema. ORDERS is the fact table; BRAND, MENU_ITEM and PLATFORM are dimensions.</figcaption></figure>
+      <figure class="glass pad"><img src="ea-building-blocks.jpg" alt="Solution building blocks slide" loading="lazy"><figcaption>Solution building blocks from the Enterprise Architecture deck.</figcaption></figure>
+    </div>
+    <details class="glass pad-d"><summary><i data-lucide="table"></i>Data dictionary (23 variables)</summary><div class="table-scroll"><table class="tbl" id="dictTable"><thead><tr><th>Variable</th><th>Table</th><th>Type</th><th>Description</th></tr></thead><tbody></tbody></table></div></details>
+    <details class="glass pad-d" open><summary><i data-lucide="library"></i>References (APA 7)</summary><ol class="refs" id="refs"></ol></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Ghost Kitchen Command Center</b> · Team 06 · Master's Research Project, Scenario 1. Team: Nithin Reddy Gurram, Sanjay Gaviriboina, Haripriya Dommeti, Nithinkumar Kanugula.</p>
+    <p class="muted">Data is synthetic: Dataset 1 (2025) and Dataset 2 (2026, simulated from published case studies). Built with Chart.js and Lucide icons.</p>
+  </div>
+</footer>
+
+
+
+<script src="chart.umd.js"></script>
+<script src="lucide.min.js"></script>
+<script src="content.js"></script>
+<script src="data.js"></script>
+<script src="dashboard.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
